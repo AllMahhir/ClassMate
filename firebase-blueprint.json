@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Anonymous device profile and active class metadata for a ClassMate student.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeClassId": { "type": "string", "maxLength": 128 },
+        "activeClassName": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["uid", "activeClassName", "createdAt", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Dynamic school class created manually or detected from imported schedule documents.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 500 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "deletedAt": { "type": "integer" },
+        "version": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "name", "isActive", "createdAt", "updatedAt", "version"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "School subject managed by the student, scoped to a classId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 32 },
+        "teacher": { "type": "string", "maxLength": 120 },
+        "color": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "deletedAt": { "type": "integer" },
+        "version": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "name", "createdAt", "updatedAt", "version"]
+    },
+    "ScheduleItem": {
+      "title": "ScheduleItem",
+      "description": "A class schedule slot scoped to a specific classId and className.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "day": { "type": "string", "enum": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] },
+        "startTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "endTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "teacher": { "type": "string", "maxLength": 140 },
+        "room": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "isBreak": { "type": "boolean" },
+        "isSpecialEvent": { "type": "boolean" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "needsReview": { "type": "boolean" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "deletedAt": { "type": "integer" },
+        "version": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "className", "day", "startTime", "endTime", "subjectName", "createdAt", "updatedAt", "version"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Student assignment or homework item scoped to classId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "dueDate": { "type": "string", "maxLength": 16 },
+        "dueTime": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "done"] },
+        "attachmentIds": { "type": "array" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "deletedAt": { "type": "integer" },
+        "version": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "title", "status", "createdAt", "updatedAt", "version"]
+    },
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "Flexible student note scoped to classId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 40000 },
+        "imageIds": { "type": "array" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "deletedAt": { "type": "integer" },
+        "version": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "title", "content", "createdAt", "updatedAt", "version"]
+    },
+    "AcademicEvent": {
+      "title": "AcademicEvent",
+      "description": "Exam, school agenda, or special academic event scoped to classId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "startTime": { "type": "string", "maxLength": 8 },
+        "endTime": { "type": "string", "maxLength": 8 },
+        "type": { "type": "string", "enum": ["exam", "agenda", "activity"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "deletedAt": { "type": "integer" },
+        "version": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "title", "date", "type", "createdAt", "updatedAt", "version"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Theme, active class selection, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "activeClassId": { "type": "string", "maxLength": 128 },
+        "activeClassName": { "type": "string", "maxLength": 64 },
+        "classes": { "type": "array" },
+        "remindersEnabled": { "type": "boolean" },
+        "reminderLeadMinutes": { "type": "integer" },
+        "fcmToken": { "type": "string", "maxLength": 512 },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "theme", "activeClassName", "remindersEnabled", "reminderLeadMinutes", "updatedAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "30-day change history entry for classes, schedules, tasks, notes, subjects, and events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "entityType": { "type": "string", "enum": ["class", "schedule", "task", "note", "subject", "event"] },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "entityTitle": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "enum": ["created", "updated", "deleted", "restored"] },
+        "timestamp": { "type": "integer" },
+        "expiresAt": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "entityType", "entityId", "entityTitle", "action", "timestamp", "expiresAt"]
+    },
+    "AttachmentMeta": {
+      "title": "AttachmentMeta",
+      "description": "Metadata for image and PDF attachments linked to tasks or notes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "parentType": { "type": "string", "enum": ["task", "note"] },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "size": { "type": "integer" },
+        "storagePath": { "type": "string", "maxLength": 512 },
+        "downloadUrl": { "type": "string", "maxLength": 1024 },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "parentId", "parentType", "fileName", "mimeType", "size", "createdAt"]
+    },
+    "SyncMetadata": {
+      "title": "SyncMetadata",
+      "description": "Device sync checkpoint metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lastSyncedAt": { "type": "integer" },
+        "pendingCount": { "type": "integer" },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["id", "ownerUid", "deviceId", "lastSyncedAt", "pendingCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Anonymous device user profile root document."
+    },
+    "/users/{uid}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Dynamic school classes managed by the user."
+    },
+    "/users/{uid}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Subjects created by the student, scoped per classId."
+    },
+    "/users/{uid}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleItem" },
+      "description": "Class-scoped schedule items."
+    },
+    "/users/{uid}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Student tasks and assignments scoped per classId."
+    },
+    "/users/{uid}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteItem" },
+      "description": "Student notes scoped per classId."
+    },
+    "/users/{uid}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/AcademicEvent" },
+      "description": "Academic calendar events and exams scoped per classId."
+    },
+    "/users/{uid}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "App preferences including theme, active class, and notifications."
+    },
+    "/users/{uid}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "30-day audit/undo history records."
+    },
+    "/users/{uid}/attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/AttachmentMeta" },
+      "description": "Attachment file metadata records."
+    },
+    "/users/{uid}/syncMetadata/{metadataId}": {
+      "schema": { "$ref": "#/entities/SyncMetadata" },
+      "description": "Per-device synchronization checkpoints."
+    }
+  }
+}

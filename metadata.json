@@ -1,0 +1,6 @@
+{
+  "name": "ClassMate",
+  "description": "Your school life, organized. Aplikasi pengelola aktivitas sekolah siswa dengan jadwal, tugas, catatan, kalender akademik, AI Scan jadwal, dan mode offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
